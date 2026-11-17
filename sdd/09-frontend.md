@@ -52,7 +52,7 @@ src/
   lastro/         ← design system: tokens.css e componentes `Lt*` (LtButton, LtSideToggle, LtAmountField, LtOrderBook…)
   contexts/
     market/       ← último preço, livro, profundidade, negociações
-    orderTicket/  ← boleta, confirmação, envio
+    orderTicket/  ← formulário de ordem, confirmação, envio
     orders/       ← lista e detalhe de ordens
     wallet/       ← saldos, depósito, saque
     identity/     ← entrar, cadastro, sessão
@@ -87,13 +87,13 @@ O fluxo é sempre **tipos → `*.api.ts` → composable → componente**. Compon
 - **Mapper na borda:** converte o JSON da API para o modelo do front (`null → undefined`, strings decimais → `Decimal` só onde há conta). O resto do código nunca vê `null`.
 - **Um cliente HTTP só** (`shared/api/client.ts`): base `/`, timeout, `credentials: 'include'`, `X-Request-Id` gerado por requisição, `Idempotency-Key` quando o composable passa uma. Nada de `fetch` cru fora dele.
 - **Server state fica no TanStack Query**, nunca num store global. Store Pinia só para estado de UI que atravessa rotas: a sessão (quem está logado, vindo do `/me`) e o tema.
-- **Derivado é calculado**, nunca sincronizado: total da boleta, profundidade a partir do livro, saldo disponível para o lado escolhido.
+- **Derivado é calculado**, nunca sincronizado: total da ordem, profundidade a partir do livro, saldo disponível para o lado escolhido.
 - **Tipos de transporte** levam o sufixo do contrato (`PlaceOrderRequest`, `OrderResponse`). Os composables de caso de uso usam `XxxInput`/`XxxOutput`. Um endpoint tem um tipo só; se dois contextos usam, ele vai para `entities/`.
 - **Valores de enum** (`side`, `status`, `reason`) são unions de string com uma fonte única em `entities/`, iguais aos do backend, mudados no mesmo PR. Rótulos num `Record<OrderStatus, string>` ao lado. Nunca a palavra-chave `enum`.
 
 ### 4.1 Dinheiro e quantidade
 
-Preço, quantidade e saldo trafegam como **string decimal** e assim ficam até a tela. Conta só com `Decimal`; nunca `parseFloat`, `Number()` ou aritmética nativa. Formatação centralizada em `shared/format` (`Intl.NumberFormat('pt-BR')` sobre a string, casas por ativo: BTC 8, USD 2). O schema Zod valida a string (regex decimal + escala do ativo + tick/step do mercado de [Q11](99-decisoes.md#q11)), e a máscara do campo é só visual.
+Preço, quantidade e saldo trafegam como **string decimal** e assim ficam até a tela. Conta só com `Decimal`; nunca `parseFloat`, `Number()` ou aritmética nativa. Formatação centralizada em `shared/format` (`Intl.NumberFormat('pt-BR')` sobre a string, casas por ativo: BTC 8, USD 2). O schema Zod valida a string (regex decimal + escala do ativo + tick/step do mercado de [Q11](10-decisoes.md#q11)), e a máscara do campo é só visual.
 
 ### 4.2 Retry, idempotência e limite
 
@@ -101,7 +101,7 @@ Preço, quantidade e saldo trafegam como **string decimal** e assim ficam até a
 |---|---|
 | `GET` com erro de rede, timeout, `503` | Repete com backoff exponencial e jitter, até 3 vezes |
 | `429` | Espera o `Retry-After`, pausa o polling daquela consulta e mostra a contagem ([Estados](https://claude.ai/artifact/HQUEd6yYcP5mNrDwmegSkL)) |
-| `POST` com `Idempotency-Key` (`/deposit`, `/withdraw`, `/place_order`, `/cancel_order`, [Q13](99-decisoes.md#q13)) | Repete **com a mesma chave** em rede, timeout, `503` e `429`. A chave nasce no clique do usuário (uma por intenção), no composable, não no `*.api.ts` |
+| `POST` com `Idempotency-Key` (`/deposit`, `/withdraw`, `/place_order`, `/cancel_order`, [Q13](10-decisoes.md#q13)) | Repete **com a mesma chave** em rede, timeout, `503` e `429`. A chave nasce no clique do usuário (uma por intenção), no composable, não no `*.api.ts` |
 | `POST` sem chave (`/signup`, `/login`) | Não repete sozinho |
 | `4xx` de domínio | Nunca repete |
 
@@ -116,7 +116,7 @@ Cada tipo tem **um canal**, e o status vira mensagem **no composable**, por uma 
 | Erro | Canal |
 |---|---|
 | Validação do schema | Abaixo do campo: erro de formato ao sair de um campo preenchido; campo vazio só acusa depois de tentar enviar |
-| `422` / `409` numa boleta ou formulário | Alerta no topo do formulário, com a mensagem do backend e como resolver |
+| `422` / `409` num formulário de ordem | Alerta no topo do formulário, com a mensagem do backend e como resolver |
 | `404` | Estado "não encontrado" da tela |
 | `503` | Faixa de indisponibilidade com nova tentativa |
 | `429` | Aviso com contagem regressiva |
@@ -193,7 +193,7 @@ Mesma regra do [backend](05-estrategia-de-testes.md): cada regra no nível mais 
 
 | Nível | O quê | Como |
 |---|---|---|
-| Unidade | VOs, formatação, schemas, tabela de erros, cálculo da boleta | Vitest puro, sem DOM |
+| Unidade | VOs, formatação, schemas, tabela de erros, cálculo da ordem | Vitest puro, sem DOM |
 | Composable de caso de uso | Fluxo de envio, retry com a mesma chave, `429` | Cliente de API injetado por interface, com fake em memória |
 | Componente | O que o usuário vê e faz | Testing Library por papel e rótulo, MSW na rede com `onUnhandledRequest: 'error'` |
 | E2E | Cadastro → depósito → ordem → aparece em Ordens | Playwright contra a plataforma em Docker |
@@ -206,4 +206,4 @@ Sem snapshot, sem seletor CSS ou test-id quando há papel acessível, sem rede r
 
 - CI: `typecheck → lint (--max-warnings 0) → test → build`, com lockfile congelado; qualquer falha bloqueia o merge. Tudo dentro do container, como no backend.
 - Todo componente novo do Lastro ganha o preview no design system no mesmo PR; antes de criar um componente, procure no catálogo.
-- Exceção a qualquer regra deste documento exige registro em [decisões](99-decisoes.md).
+- Exceção a qualquer regra deste documento exige registro em [decisões](10-decisoes.md).

@@ -10,19 +10,19 @@ Este é o repositório **guarda-chuva**: tem a especificação, a infraestrutura
 
 ## O app
 
-O cliente web (**Lastro**) roda em `http://localhost:5173`: mercado com livro de ofertas, profundidade e boleta; carteira com depósito e saque; ordens com filtros, detalhe e cancelamento. Todas as telas cabem na janela, do celular ao 4K, e cada termo tem uma ajuda (?) que explica o que é.
+O cliente web (**Lastro**) roda em `http://localhost:5173`: mercado com livro de ofertas, profundidade e formulário de ordem; carteira com depósito e saque; ordens com filtros, detalhe e cancelamento. Todas as telas cabem na janela, do celular ao 4K, e cada termo tem uma ajuda (?) que explica o que é.
 
-![Tour pelo app: livro de ofertas, clique no preço preenchendo a boleta, carteira e ordens](sdd/imagens/lastro-tour.gif)
+![Tour pelo app: livro de ofertas, clique no preço preenchendo o formulário de ordem, carteira e ordens](sdd/imagens/lastro-tour.gif)
 
 | Mercado | Carteira |
 |---|---|
-| ![Mercado: último preço, livro de ofertas com acumulado, profundidade, negociações e boleta](sdd/imagens/mercado.png) | ![Carteira: patrimônio estimado, saldos disponível e em ordens, depósito e saque](sdd/imagens/carteira.png) |
+| ![Mercado: último preço, livro de ofertas com acumulado, profundidade, negociações e formulário de ordem](sdd/imagens/mercado.png) | ![Carteira: patrimônio estimado, saldos disponível e em ordens, depósito e saque](sdd/imagens/carteira.png) |
 | **Ordens** | **Detalhe da ordem** |
 | ![Ordens: filtros com contagem, execução por linha e cancelamento](sdd/imagens/ordens.png) | ![Detalhe: andamento, execução e resumo da ordem](sdd/imagens/detalhe.png) |
 
-| Entrar | Celular: mercado | Celular: boleta |
+| Entrar | Celular: mercado | Celular: ordem |
 |---|---|---|
-| ![Tela de entrada com livro de ofertas ao vivo](sdd/imagens/entrar.png) | ![Mercado no celular, com abas](sdd/imagens/celular-mercado.png) | ![Boleta no celular](sdd/imagens/celular-boleta.png) |
+| ![Tela de entrada com livro de ofertas ao vivo](sdd/imagens/entrar.png) | ![Mercado no celular, com abas](sdd/imagens/celular-mercado.png) | ![Formulário de ordem no celular](sdd/imagens/celular-ordem.png) |
 
 As imagens são regeradas com `make readme-media` no repositório do front.
 

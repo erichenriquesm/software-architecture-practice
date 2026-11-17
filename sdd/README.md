@@ -16,7 +16,7 @@
 | 07 | [Rate limiting](07-rate-limiting.md) | Limites por tipo de uso (edge por IP + serviço por conta), brute force em autenticação, DDoS |
 | 08 | [Autenticação entre serviços](08-autenticacao-entre-servicos.md) | Token compartilhado no gRPC, usuários e permissões por serviço no RabbitMQ, Postgres e Redis, credenciais no `.env` de cada compose, login, sessão em cookie e JWT interno do usuário |
 | 09 | [Frontend](09-frontend.md) | Telas, stack, organização por contexto, dados e contratos (decimal, retry, idempotência, 429), erros, autenticação, tema, testes |
-| 99 | [Decisões sobre as lacunas](99-decisoes.md) | As 17 lacunas do objetivo, decididas com base em exchanges e APIs reais, com fontes |
+| 10 | [Decisões sobre as lacunas](10-decisoes.md) | As 17 lacunas do objetivo, decididas com base em exchanges e APIs reais, com fontes |
 
 ### Serviços
 
@@ -41,7 +41,7 @@
 9. **REST** na API pública, **gRPC** no síncrono interno, sempre com **Gateway + ACL**. Hoje um caso só: o `wallet` pergunta ao `account` se a conta existe quando o evento ainda não chegou.
 10. **Ports & Adapters, com pastas simples:** `domain/` (`entities/`, `valueObjects/`, `events/`, `services/`), `application/` (`usecases/` com o Input/Output de cada um, `contracts/` com as interfaces) e `infra/` agrupada por tecnologia (`http/`, `grpc/`, `messaging/`, `database/`, `platform/`, `schemas/` com JSON Schema e `.proto`). Casos de uso só conhecem as interfaces.
 11. **Fallback com `try/catch` explícito**, numa função só, terminando sempre em degradação explícita ou erro claro.
-12. **Lacunas do objetivo resolvidas com padrões de mercado** ([99](99-decisoes.md)): filtros de tick/step/valor mínimo em vez de arredondamento, prevenção de self-trade, `Idempotency-Key` estilo Stripe em dinheiro e ordens, janela móvel de 24 h, rebuild de projeção republicado a partir do banco do produtor (o broker só transporta).
+12. **Lacunas do objetivo resolvidas com padrões de mercado** ([10](10-decisoes.md)): filtros de tick/step/valor mínimo em vez de arredondamento, prevenção de self-trade, `Idempotency-Key` estilo Stripe em dinheiro e ordens, janela móvel de 24 h, rebuild de projeção republicado a partir do banco do produtor (o broker só transporta).
 13. **Rate limit por uso** em duas camadas (edge por IP, serviço por conta), com limites mais apertados em autenticação. Se o Redis cair, o limite abre (fail-open) e o serviço registra um aviso.
 14. **Convenções:** casos de uso com `XxxInput`/`XxxOutput`, camelCase, guard clauses sem `else`, VOs no domínio, comentários em inglês e só em último caso, e um caso de uso nunca chama outro (comunicação por evento também dentro do serviço).
 15. **Testes repetíveis:** tempo, id e aleatoriedade controlados, infraestrutura efêmera por worker, rede de teste isolada e **fake de rede** (gRPC/HTTP) para qualquer outro microserviço. Só o E2E sobe os serviços de verdade.
@@ -53,7 +53,7 @@
 
 | Fase | Entrega |
 |---|---|
-| 0 | Fundação: **apagar o experimento da raiz** ([Q15](99-decisoes.md#q15)), raiz só com `backend/`, `frontend/` e `sdd/`; `backend/infra/` (RabbitMQ, Redis, edge, `trading-net`, contratos sem dono, `.env.example`); `scripts/check-schemas.ts` e `Makefile` da plataforma (`make up`, `make check`…) |
+| 0 | Fundação: **apagar o experimento da raiz** ([Q15](10-decisoes.md#q15)), raiz só com `backend/`, `frontend/` e `sdd/`; `backend/infra/` (RabbitMQ, Redis, edge, `trading-net`, contratos sem dono, `.env.example`); `scripts/check-schemas.ts` e `Makefile` da plataforma (`make up`, `make check`…) |
 | 1 | `account`, escrito do zero, inclusive `src/infra/platform/`, `test/support/` e o teste de arquitetura |
 | 2 | `wallet` (copia do `account` o que precisar e adapta) |
 | 3 | `order` |

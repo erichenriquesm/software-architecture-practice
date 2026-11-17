@@ -96,7 +96,7 @@ Há **três caminhos de compensação**, e dois deles usam o mesmo evento:
 |---|---|---|---|
 | `wallet` rejeitou a reserva | `rejected` | — (a rejeição já veio do `wallet`) | Nada: não reservou |
 | Timeout do dono | `expired` | `order.voided` (`EXPIRED`) | Libera a reserva, ou grava a lápide |
-| Usuário cancelou em `pending` ([Q7](99-decisoes.md#q7)) | `cancelled` | `order.voided` (`CANCELLED`) | Libera a reserva, ou grava a lápide |
+| Usuário cancelou em `pending` ([Q7](10-decisoes.md#q7)) | `cancelled` | `order.voided` (`CANCELLED`) | Libera a reserva, ou grava a lápide |
 
 ```mermaid
 stateDiagram-v2
@@ -119,7 +119,7 @@ stateDiagram-v2
 | Passo 2, técnica | Banco do `wallet` fora, gRPC do `account` fora | Retry por fila (1s → 5s → 25s). Ordem fica em `pending` (semantic lock). |
 | Passo 3, timeout ou cancelamento vence | `fundsReserved` não chegou antes | `void` é gravado antes: o pivot decidiu por compensar. |
 | Saga parada | `wallet` fora por muito tempo, mensagem na DLQ | **Timeout do dono**: ordem `pending` há mais de `ORDER_PENDING_TIMEOUT` (padrão **2 min**) → `order` marca `expired` e publica `order.voided` → `wallet` **compensa**: libera a reserva, se tiver feito, ou grava uma **lápide**, se ainda não tiver. |
-| Passo 4, regra | O melhor maker é da mesma conta do taker | Não é falha: o `matching` remove o maker (STP, [Q9](99-decisoes.md#q9)) e segue casando. O maker termina `cancelled` com motivo `SELF_TRADE_PREVENTION`, e o `wallet` libera o restante dele. |
+| Passo 4, regra | O melhor maker é da mesma conta do taker | Não é falha: o `matching` remove o maker (STP, [Q9](10-decisoes.md#q9)) e segue casando. O maker termina `cancelled` com motivo `SELF_TRADE_PREVENTION`, e o `wallet` libera o restante dele. |
 | Passo 4, técnica | Banco do `matching` fora | Retry em processo. Depois do pivot não existe compensação: o passo é repetido até dar certo. |
 
 **Corridas cobertas pela compensação**

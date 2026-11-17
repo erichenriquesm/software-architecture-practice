@@ -1,4 +1,4 @@
-# 99 — Decisões sobre as lacunas do objetivo
+# 10 — Decisões sobre as lacunas do objetivo
 
 > Status: **resolvido** · As 17 questões que o [objective.md](objective.md) deixava em aberto, decididas com base em como exchanges e APIs reais resolvem cada uma. Por ser um projeto de conceito, a regra foi: **seguir o padrão de mercado sempre que ele for consistente com o resto da spec**; quando não for, ficar com a solução mais simples que preserve as invariantes.
 

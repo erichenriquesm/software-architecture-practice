@@ -48,7 +48,7 @@ Isso implementa as regras do objetivo:
 - execução parcial e em cascata contra vários makers;
 - ordem totalmente executada sai do livro; sem correspondência, fica esperando.
 
-**Prevenção de self-trade (STP), modo "cancelar o maker"** ([Q9](../99-decisoes.md#q9)): uma conta nunca negocia com ela mesma. Quando o melhor maker é da mesma conta do taker, o maker sai do livro e o taker continua. É o comportamento do `EXPIRE_MAKER` da Binance e do *cancel oldest* da Coinbase. O `place` devolve, além dos trades, as remoções por STP.
+**Prevenção de self-trade (STP), modo "cancelar o maker"** ([Q9](../10-decisoes.md#q9)): uma conta nunca negocia com ela mesma. Quando o melhor maker é da mesma conta do taker, o maker sai do livro e o taker continua. É o comportamento do `EXPIRE_MAKER` da Binance e do *cancel oldest* da Coinbase. O `place` devolve, além dos trades, as remoções por STP.
 
 **`place(entry) → { trades: Trade[], removed: OrderRemoved[] }`** · **`cancel(orderId) → OrderRemoved(CANCELLED) | NotInBook`**
 

@@ -9,7 +9,7 @@
 - Responder ao `wallet`, via gRPC, se uma conta existe (fallback dele).
 - **Autenticar o usuário:** login, sessão e logout, e emitir o JWT interno que o edge leva até os serviços ([autenticação §6](../08-autenticacao-entre-servicos.md#6-identidade-do-usu%C3%A1rio-sess%C3%A3o-no-account-jwt-interno-at%C3%A9-o-servi%C3%A7o)).
 
-**Fora do escopo:** alteração de cadastro, redefinição de senha, exclusão de conta, MFA ([Q4](../99-decisoes.md#q4)).
+**Fora do escopo:** alteração de cadastro, redefinição de senha, exclusão de conta, MFA ([Q4](../10-decisoes.md#q4)).
 
 ## 2. Workload
 
@@ -57,10 +57,10 @@ O health check (`/health`) não é caso de uso: fica em `infra/http/health.ts`, 
 | GET | `/me` | JWT | `200 { accountId, name, email }` | `401` |
 | GET | `/internal/session` | cookie `session`, header `X-Audience` | `200` + header `X-User-Token: <JWT>` | `401` · **sem rota pública no edge** |
 
-- `quantity = available + reserved` (saldo total, como pede o objetivo). `available`/`reserved` são extras úteis ([Q12](../99-decisoes.md#q12)).
+- `quantity = available + reserved` (saldo total, como pede o objetivo). `available`/`reserved` são extras úteis ([Q12](../10-decisoes.md#q12)).
 - Conta sem linha na projeção (recém-criada) responde `assets: []`: a carteira dela ainda está vazia.
 - `password` nunca sai em nenhuma resposta.
-- `POST /signup` não usa `Idempotency-Key` ([Q13](../99-decisoes.md#q13)): a repetição cai no `409` de e-mail duplicado.
+- `POST /signup` não usa `Idempotency-Key` ([Q13](../10-decisoes.md#q13)): a repetição cai no `409` de e-mail duplicado.
 
 ## 6. gRPC interno
 
@@ -122,7 +122,7 @@ create index session_account_idx on session (account_id);
 -- outbox, inbox: see 03-mensageria.md §5
 ```
 
-A tabela `idempotency_key` das primeiras migrações sai na `000006_drop_idempotency_key_table` (o `down` a recria): o `account` não usa mais `Idempotency-Key` ([Q13](../99-decisoes.md#q13)).
+A tabela `idempotency_key` das primeiras migrações sai na `000006_drop_idempotency_key_table` (o `down` a recria): o `account` não usa mais `Idempotency-Key` ([Q13](../10-decisoes.md#q13)).
 
 `GetAccount` não precisa de projeção síncrona: a tabela `account` já está no formato da resposta e a consulta é por chave. Criar `account_view` seria duplicação sem ganho.
 
@@ -167,7 +167,7 @@ backend/account/
     support/                        Postgres/RabbitMQ/Redis efêmeros, fixtures
 ```
 
-Nada é migrado do código experimental da raiz: o serviço é escrito do zero ([Q15](../99-decisoes.md#q15)). Como é o primeiro serviço, o `src/infra/platform/` e o `test/support/` também nascem aqui, só com o que o `account` usa.
+Nada é migrado do código experimental da raiz: o serviço é escrito do zero ([Q15](../10-decisoes.md#q15)). Como é o primeiro serviço, o `src/infra/platform/` e o `test/support/` também nascem aqui, só com o que o `account` usa.
 
 ### `.env.example`
 

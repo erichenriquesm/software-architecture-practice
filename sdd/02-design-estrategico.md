@@ -41,7 +41,7 @@ Cada bounded context vira **um microserviço**, com **um banco Postgres próprio
 
 **Dados de Mercado separado do Matching.** O motor de matching não deve gastar ciclo respondendo consultas de depth/estatística. Leitura vira projeção alimentada por eventos, com escala e modelo próprios.
 
-**Por que não mais serviços.** Não criamos serviço de "Mercados" (catálogo de pares) nem de "Notificação": hoje só existe `BTC-USD`, num catálogo estático com filtros (`markets.json`, com original em `backend/infra/schemas/` e cópia em `src/infra/schemas/` de cada serviço que usa) (ver [Q5](99-decisoes.md#q5)). Serviço sem comportamento próprio é custo sem retorno.
+**Por que não mais serviços.** Não criamos serviço de "Mercados" (catálogo de pares) nem de "Notificação": hoje só existe `BTC-USD`, num catálogo estático com filtros (`markets.json`, com original em `backend/infra/schemas/` e cópia em `src/infra/schemas/` de cada serviço que usa) (ver [Q5](10-decisoes.md#q5)). Serviço sem comportamento próprio é custo sem retorno.
 
 ---
 

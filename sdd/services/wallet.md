@@ -11,7 +11,7 @@
 - **Liberar** a reserva restante quando uma ordem sai do livro por cancelamento.
 - Publicar o estado do saldo para projeções de outros contextos.
 
-**Fora do escopo:** integração com banco/blockchain real para depósito e saque ([Q14](../99-decisoes.md#q14)), taxas ([Q10](../99-decisoes.md#q10)).
+**Fora do escopo:** integração com banco/blockchain real para depósito e saque ([Q14](../10-decisoes.md#q14)), taxas ([Q10](../10-decisoes.md#q10)).
 
 ## 2. Workload
 
@@ -26,7 +26,7 @@ Escrita concorrente **na mesma conta** (depósito + reserva + liquidação podem
 | `Balance` (VO) | `available`, `reserved` (`Quantity`) |
 | `Reservation` (entidade interna) | `orderId`, `assetId`, `side`, `limitPrice`, `remaining` (no ativo reservado) |
 | `AssetId` (VO) | `BTC` \| `USD` |
-| `Quantity`, `Price` (VO) | Decimais não negativos, escala interna 8. Os filtros do mercado garantem que `qty × price` cabe em 8 casas: **não há arredondamento** em reserva nem liquidação ([Q11](../99-decisoes.md#q11)). |
+| `Quantity`, `Price` (VO) | Decimais não negativos, escala interna 8. Os filtros do mercado garantem que `qty × price` cabe em 8 casas: **não há arredondamento** em reserva nem liquidação ([Q11](../10-decisoes.md#q11)). |
 | `AssetPrecision` | Do catálogo: `BTC` 8 casas, `USD` 2. Vale para depósito e saque. |
 | `MarketId` (VO) | `BASE-QUOTE`, ex.: `BTC-USD` |
 
@@ -41,7 +41,7 @@ Escrita concorrente **na mesma conta** (depósito + reserva + liquidação podem
 | Método | Regra |
 |---|---|
 | `deposit(asset, qty)` | `qty > 0`; `asset ∈ {BTC, USD}`; `qty` respeita a precisão do ativo → `available += qty` |
-| `withdraw(asset, qty)` | `qty > 0`; precisão do ativo; `qty ≤ available` — o reservado não é sacável ([Q1](../99-decisoes.md#q1)) → `available -= qty` |
+| `withdraw(asset, qty)` | `qty > 0`; precisão do ativo; `qty ≤ available` — o reservado não é sacável ([Q1](../10-decisoes.md#q1)) → `available -= qty` |
 | `reserve(orderId, market, side, qty, price)` | Compra: reserva `qty × price` do **quote** (`USD`). Venda: reserva `qty` do **base** (`BTC`). Se `available < valor` → `InsufficientFundsError`. Move `available → reserved`. |
 | `settleAsBuyer(trade)` | Consome da reserva `qty × limitPrice`; debita `qty × trade.price` do reservado; **devolve a diferença** `qty × (limitPrice − trade.price)` ao disponível; credita `qty` de `BTC` no disponível. |
 | `settleAsSeller(trade)` | Consome `qty` de `BTC` da reserva e do reservado; credita `qty × trade.price` de `USD` no disponível. |
@@ -64,7 +64,7 @@ Nomes de intenção; o gatilho é do adapter de entrada. Regra de Input/Output (
 | `Deposit` | `execute(input: DepositInput): void` | REST `POST /deposit` | Garante a carteira (§7) → `deposit` → salva → publica `BalanceChanged`. |
 | `Withdraw` | `execute(input: WithdrawInput): void` | REST `POST /withdraw` | Garante a carteira → `withdraw` → salva → publica `BalanceChanged`. |
 | `ReserveFunds` | `execute(input: ReserveFundsInput): void` | consumer `wallet.orderPlaced` | Ordem com lápide → nada. Garante a carteira; sem conta → publica `FundsReservationRejected(WALLET_NOT_FOUND)`. `reserve` → publica `FundsReserved` + `BalanceChanged`. `InsufficientFundsError` → publica `FundsReservationRejected(INSUFFICIENT_FUNDS)` (é evento, não retry). |
-| `SettleTradeSide` | `execute(input: SettleTradeSideInput): void` | consumer `wallet.tradeExecuted` | O consumer chama **duas vezes** (lado comprador e lado vendedor), cada uma na sua transação, inbox `eventId:accountId:role`. Comprador e vendedor são sempre contas diferentes: o `matching` aplica prevenção de self-trade ([Q9](../99-decisoes.md#q9)). |
+| `SettleTradeSide` | `execute(input: SettleTradeSideInput): void` | consumer `wallet.tradeExecuted` | O consumer chama **duas vezes** (lado comprador e lado vendedor), cada uma na sua transação, inbox `eventId:accountId:role`. Comprador e vendedor são sempre contas diferentes: o `matching` aplica prevenção de self-trade ([Q9](../10-decisoes.md#q9)). |
 | `ReleaseReservation` | `execute(input: ReleaseReservationInput): void` | consumer `wallet.orderRemoved` | `releaseRemaining` → publica `BalanceChanged`. |
 | `CompensateReservation` | `execute(orderId, accountId): void` | consumer `wallet.orderVoided` | Grava a lápide (`VoidedOrders`) → se houver reserva aberta, `voidReservation` → publica `BalanceChanged`. |
 
@@ -110,7 +110,7 @@ Todas as rotas deste serviço exigem sessão: o `accountId` vem do JWT interno (
 
 `quantity` trafega como **string decimal** (`"0.5"`), como nos eventos: nunca `number`.
 
-Ambos aceitam `Idempotency-Key`, com o comportamento da Stripe: a mesma chave devolve a mesma resposta ([Q13](../99-decisoes.md#q13)). Quantidade fora da precisão do ativo → `422`.
+Ambos aceitam `Idempotency-Key`, com o comportamento da Stripe: a mesma chave devolve a mesma resposta ([Q13](../10-decisoes.md#q13)). Quantidade fora da precisão do ativo → `422`.
 
 ## 6. gRPC interno
 

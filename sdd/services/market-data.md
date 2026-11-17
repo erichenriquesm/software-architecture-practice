@@ -47,14 +47,14 @@ Não há invariante a proteger: os fatos já foram decididos pelo `matching`. Um
 
 | Cálculo | Regra |
 |---|---|
-| Faixa de preço (`precision = p`) | `bucket = floor(price / 10^p) × 10^p`. Ex.: `p = 3` → 84.500, 84.600 e 84.700 caem em **84.000** ([Q6](../99-decisoes.md#q6)). `p = −2` é o próprio tick (`0.01`): nível de preço exato, sem agregação. Vale igual para os dois lados. |
+| Faixa de preço (`precision = p`) | `bucket = floor(price / 10^p) × 10^p`. Ex.: `p = 3` → 84.500, 84.600 e 84.700 caem em **84.000** ([Q6](../10-decisoes.md#q6)). `p = −2` é o próprio tick (`0.01`): nível de preço exato, sem agregação. Vale igual para os dois lados. |
 | Quantidade da faixa | Soma das quantidades daquele lado na faixa. |
 | Ordenação | `buys` em preço decrescente, `sells` em crescente. |
 | Precisão suportada | `depthPrecision` do mercado no `markets.json` (`−2` a `5` em `BTC-USD`). **Sem `precision` → sem agregação** (o `min`). Fora da faixa → `422`. |
 | Spread | `melhor ask − melhor bid` do livro atual. `null` se faltar um dos lados. Não depende do período. |
 | Min / Max | Menor / maior **preço negociado** no período. `null` sem negociações. |
 | Volume | `Σ quantity × price` das negociações do período (no ativo de cotação). `0` sem negociações. |
-| Período | `startDate` inclusive, `endDate` exclusivo. Sem os dois → **janela móvel das últimas 24 h** até agora, não o dia do calendário, como o ticker de 24 h da Binance ([Q16](../99-decisoes.md#q16)). Só `startDate` → até agora. Só `endDate` → as 24 h antes dele. `startDate ≥ endDate` ou data inválida → `422`. |
+| Período | `startDate` inclusive, `endDate` exclusivo. Sem os dois → **janela móvel das últimas 24 h** até agora, não o dia do calendário, como o ticker de 24 h da Binance ([Q16](../10-decisoes.md#q16)). Só `startDate` → até agora. Só `endDate` → as 24 h antes dele. `startDate ≥ endDate` ou data inválida → `422`. |
 | Divisão do período | Borda inicial `[start, próximo minuto)` e final `[minuto de end, end)` em `trade_view`; minutos inteiros entre elas em `candle_1m_view`. Período dentro de um único minuto → só `trade_view`. |
 | `asOf` | Depth: momento (`occurredAt`) do snapshot aplicado. Market: o mais recente entre o snapshot aplicado e o último trade do mercado. `null` enquanto não houver nenhum. |
 
@@ -178,7 +178,7 @@ create table depth_view (
 -- inbox: see 03-mensageria.md §5 (no outbox: publishes nothing; no idempotency_key: no POST)
 ```
 
-Todas as tabelas `*_view` são **descartáveis** e recriadas pelo rebuild (§8, [Q17](../99-decisoes.md#q17)).
+Todas as tabelas `*_view` são **descartáveis** e recriadas pelo rebuild (§8, [Q17](../10-decisoes.md#q17)).
 
 ## 10. Estrutura
 

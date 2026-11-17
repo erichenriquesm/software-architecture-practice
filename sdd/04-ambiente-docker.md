@@ -37,7 +37,7 @@ cd software-architecture-practice && make clone && make up
   .gitignore
 ```
 
-Nada de código, `package.json` ou `Dockerfile` na raiz; só o `Makefile` que orquestra as pastas e a lista de repositórios. O que existe hoje na raiz é experimento e é apagado no início da fase 0 ([Q15](99-decisoes.md#q15)). Cada pasta de topo é independente. Dentro de `backend/`, cada serviço tem o próprio `package.json`; não há workspace nem `package.json` na raiz do `backend/`.
+Nada de código, `package.json` ou `Dockerfile` na raiz; só o `Makefile` que orquestra as pastas e a lista de repositórios. O que existe hoje na raiz é experimento e é apagado no início da fase 0 ([Q15](10-decisoes.md#q15)). Cada pasta de topo é independente. Dentro de `backend/`, cada serviço tem o próprio `package.json`; não há workspace nem `package.json` na raiz do `backend/`.
 
 ## 1. Estrutura do `backend/`
 
@@ -432,7 +432,7 @@ Testes de integração **não** rodam no build, porque precisam de Postgres/Rabb
 **Passo 7 — Borda (o papel do `edge`)**
 1. **Roteamento**: crie as rotas da API pública ([design estratégico §6](02-design-estrategico.md#6-mapa-de-endpoints-p%C3%BAblicos-rest--contexto)) apontando para o `api` de cada serviço.
    - Escolha **Application Load Balancer** se a borda só precisa rotear.
-   - Escolha **API Gateway** se a borda também for autenticar por API key + HMAC ([Q4](99-decisoes.md#q4)), com um autorizador.
+   - Escolha **API Gateway** se a borda também for autenticar por API key + HMAC ([Q4](10-decisoes.md#q4)), com um autorizador.
 2. **Rate limit por IP**: no **WAF**, crie uma regra por taxa para cada zona do edge, com os mesmos números ([rate limiting §2](07-rate-limiting.md#2-camada-1--edge-nginx)), e associe ao ALB, ao API Gateway ou ao CloudFront.
 3. **Microcache**: no **CloudFront**, crie um comportamento para `/markets/*` com TTL de 1 s. As demais rotas passam sem cache.
 4. **Ataque volumétrico**: o **Shield Standard** vem com o CloudFront. Avalie o **Shield Advanced** se houver exigência de proteção contratada.

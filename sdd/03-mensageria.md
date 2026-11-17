@@ -272,7 +272,7 @@ sequenceDiagram
 
 ## 8. Rebuild de projeções: republish a partir do produtor
 
-O broker **só transporta**: fila apaga a mensagem depois do `ack` e nada guarda histórico nele. Para reconstruir uma projeção, o **dono do dado republica** a partir do próprio banco ([Q17](99-decisoes.md#q17)). Hoje o único caso é o `market-data`, alimentado pelo `matching`:
+O broker **só transporta**: fila apaga a mensagem depois do `ack` e nada guarda histórico nele. Para reconstruir uma projeção, o **dono do dado republica** a partir do próprio banco ([Q17](10-decisoes.md#q17)). Hoje o único caso é o `market-data`, alimentado pelo `matching`:
 
 | Passo | Quem | O quê |
 |---|---|---|

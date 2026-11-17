@@ -159,7 +159,7 @@ O modelo é **rico onde há invariante** e **simples onde não há**. Rico demai
 Regras:
 1. **Agregado é fronteira de consistência:** uma transação altera **um** agregado. Mais de um → evento.
 2. **Value Objects para tudo que tem regra ou unidade:** `Quantity`, `Price`, `Money`, `AssetId`, `MarketId`, `Side`. Nada de `number` solto no domínio.
-3. **Dinheiro e quantidade nunca em `float`.** Usar biblioteca decimal (ex.: `decimal.js`) no domínio e `numeric(36,8)` no Postgres, escala interna 8 para todos os ativos. **Não arredondar, validar:** preço e quantidade fora dos filtros do mercado (tick, step, valor mínimo, em `infra/schemas/markets.json`, lidos pela porta `MarketCatalog`) são rejeitados. Assim toda conta é exata (ver [Q11](99-decisoes.md#q11)).
+3. **Dinheiro e quantidade nunca em `float`.** Usar biblioteca decimal (ex.: `decimal.js`) no domínio e `numeric(36,8)` no Postgres, escala interna 8 para todos os ativos. **Não arredondar, validar:** preço e quantidade fora dos filtros do mercado (tick, step, valor mínimo, em `infra/schemas/markets.json`, lidos pela porta `MarketCatalog`) são rejeitados. Assim toda conta é exata (ver [Q11](10-decisoes.md#q11)).
 4. **Erros de domínio são classes** (`InsufficientFundsError`, `InvalidOrderTransitionError`), não `new Error('string')`. A `infra` traduz para HTTP status / evento de rejeição.
 5. **Rejeição de negócio não é exceção de infraestrutura.** "Saldo insuficiente" num consumidor vira evento (`wallet.fundsReservationRejected`), não retry.
 6. **Domain events** são emitidos pelo agregado e gravados no **outbox** pelo `EventPublisher`, na mesma transação ([mensageria](03-mensageria.md#5-outbox-e-inbox)).
@@ -392,7 +392,7 @@ O último passo é sempre **explícito**: ou degrada com aviso, ou falha com err
 
 ### 5.4 Idempotência
 - Consumidores: tabela **inbox** (`consumer` + `message_key`, ver [mensageria §5](03-mensageria.md#inbox-consumidor)) na mesma transação do efeito.
-- **POST público que mexe com dinheiro ou ordem** (`/place_order`, `/cancel_order`, depósito e saque do `wallet`) aceita o header `Idempotency-Key`, com o comportamento da Stripe: a primeira resposta (status + corpo) é guardada por pelo menos 24 h e devolvida igual nas repetições; a mesma chave com outro corpo → `422`. Implementado em `src/infra/platform/http/` desses serviços. O `/signup` não precisa: o e-mail único já o torna idempotente ([Q13](99-decisoes.md#q13)).
+- **POST público que mexe com dinheiro ou ordem** (`/place_order`, `/cancel_order`, depósito e saque do `wallet`) aceita o header `Idempotency-Key`, com o comportamento da Stripe: a primeira resposta (status + corpo) é guardada por pelo menos 24 h e devolvida igual nas repetições; a mesma chave com outro corpo → `422`. Implementado em `src/infra/platform/http/` desses serviços. O `/signup` não precisa: o e-mail único já o torna idempotente ([Q13](10-decisoes.md#q13)).
 
 ### 5.5 Circuit breaker
 Fora do MVP. Os gateways nascem com uma interface que permite adicionar depois sem mexer nos casos de uso.

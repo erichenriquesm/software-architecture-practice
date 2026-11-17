@@ -9,7 +9,7 @@
 - Manter o ciclo de vida da ordem visto pelo usuário: fills, preço médio, status.
 - Responder o histórico de ordens por conta e a consulta de ordem por id.
 
-**Fora do escopo:** casar ordens (é do `matching`), saldo (é do `wallet`), ordem a mercado ([Q8](../99-decisoes.md#q8)).
+**Fora do escopo:** casar ordens (é do `matching`), saldo (é do `wallet`), ordem a mercado ([Q8](../10-decisoes.md#q8)).
 
 ## 2. Workload
 
@@ -21,11 +21,11 @@ HTTP de escrita (criar/cancelar) e de leitura (histórico), mais uma máquina de
 
 | Value Object | Regra |
 |---|---|
-| `MarketId` | Formato `BASE-QUOTE` e presente no catálogo `src/infra/schemas/markets.json` (cópia do original da infra) ([Q5](../99-decisoes.md#q5)) |
+| `MarketId` | Formato `BASE-QUOTE` e presente no catálogo `src/infra/schemas/markets.json` (cópia do original da infra) ([Q5](../10-decisoes.md#q5)) |
 | `Side` | `buy` \| `sell` |
 | `Quantity`, `Price` | `> 0`, decimal, escala 8 |
 | Teto (`Quantity.ofOrder`, `Price`) | Quantidade pedida `≤ 1 000 000` e preço `≤ 1 000 000 000` (comparados com `decimal.js`); acima → `InvalidOrderDataError` → `422`. Valores derivados, como `fillValue`, não têm teto. |
-| `MarketFilters` | Do catálogo. **Preço múltiplo do tick** (`0.01`), **quantidade múltipla do step** (`0.00001`), **`qty × price ≥ minNotional`** (`5 USD`). Fora do filtro → rejeita, nunca arredonda ([Q11](../99-decisoes.md#q11)). |
+| `MarketFilters` | Do catálogo. **Preço múltiplo do tick** (`0.01`), **quantidade múltipla do step** (`0.00001`), **`qty × price ≥ minNotional`** (`5 USD`). Fora do filtro → rejeita, nunca arredonda ([Q11](../10-decisoes.md#q11)). |
 
 **Status é derivado**, nunca atribuído à mão. Isso torna a ordem tolerante a eventos fora de ordem:
 
@@ -52,8 +52,8 @@ HTTP de escrita (criar/cancelar) e de leitura (histórico), mais uma máquina de
 | `markRejected(reason)` | Em `pending` → status final. Em `voided` → ignora. |
 | `void(reason, now)` | Só em `pending`. `EXPIRED` exige `now − createdAt > ORDER_PENDING_TIMEOUT`. Emite `OrderVoided(reason)` (compensação da S2). |
 | `applyFill(tradeId, qty, price)` | Só depois de `reserved`. `fillQuantity + qty ≤ quantity`. Aceito mesmo em `cancelling` (fill atrasado). |
-| `requestCancel()` | Em `pending` → `void(CANCELLED)`: termina na hora, sem passar pelo `matching` ([Q7](../99-decisoes.md#q7)). Em `open`/`partiallyFilled` → `cancelRequested = true` e emite `OrderCancelRequested`. Em outro status → `InvalidOrderTransitionError`. |
-| `markRemoved(remainingQty, reason)` | Registra `removedQuantity` e `removalReason`. Também chega sem pedido do usuário, quando o `matching` aplica STP ([Q9](../99-decisoes.md#q9)). |
+| `requestCancel()` | Em `pending` → `void(CANCELLED)`: termina na hora, sem passar pelo `matching` ([Q7](../10-decisoes.md#q7)). Em `open`/`partiallyFilled` → `cancelRequested = true` e emite `OrderCancelRequested`. Em outro status → `InvalidOrderTransitionError`. |
+| `markRemoved(remainingQty, reason)` | Registra `removedQuantity` e `removalReason`. Também chega sem pedido do usuário, quando o `matching` aplica STP ([Q9](../10-decisoes.md#q9)). |
 | `cancelRejected()` | `cancelRequested = false` (a ordem já tinha sido totalmente executada). |
 
 Transição inválida → `InvalidOrderTransitionError`.
@@ -109,7 +109,7 @@ Sagas em que este serviço participa: **S2** (dono), **S3** (fills), **S4** (don
 
 Todas as rotas deste serviço exigem sessão: o `accountId` vem do JWT interno ([autenticação §6](../08-autenticacao-entre-servicos.md#6-identidade-do-usu%C3%A1rio-sess%C3%A3o-no-account-jwt-interno-at%C3%A9-o-servi%C3%A7o)), nunca do corpo. Sem JWT válido → `401`.
 
-`POST /place_order` e `POST /cancel_order` aceitam `Idempotency-Key` ([Q13](../99-decisoes.md#q13)). `statusReason` explica status finais não óbvios: `INSUFFICIENT_FUNDS`, `WALLET_NOT_FOUND`, `EXPIRED`, `SELF_TRADE_PREVENTION`.
+`POST /place_order` e `POST /cancel_order` aceitam `Idempotency-Key` ([Q13](../10-decisoes.md#q13)). `statusReason` explica status finais não óbvios: `INSUFFICIENT_FUNDS`, `WALLET_NOT_FOUND`, `EXPIRED`, `SELF_TRADE_PREVENTION`.
 
 ## 6. Mensageria
 
