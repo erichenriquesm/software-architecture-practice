@@ -39,6 +39,8 @@ As imagens são geradas com `make readme-media` no repositório do front.
 
 O backend usa Node.js, TypeScript, Fastify e PostgreSQL com Kysely. Cada serviço tem seu próprio banco. O RabbitMQ transporta eventos entre os contextos, o Redis apoia o controle de taxa e o nginx concentra o acesso HTTP. O cliente usa Vue 3, Pinia e TanStack Vue Query. Há chamadas gRPC internas do `wallet` ao `account` para consultar a existência da conta. [Mapa de contextos](sdd/02-design-estrategico.md) · [Princípios de arquitetura](sdd/01-principios.md)
 
+[Registros de decisões arquiteturais](docs/adr/)
+
 ### Da ordem à liquidação
 
 As mensagens entre serviços no diagrama passam pelo RabbitMQ. O fluxo começa com uma ordem em `pending`, e a ordem só é encaminhada ao motor de matching após a confirmação da reserva.
