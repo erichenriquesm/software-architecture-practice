@@ -8,7 +8,9 @@ Desafio proposto no curso de Arquitetura de Software do Rodrigo Branas (contas, 
 
 Este é o repositório **guarda-chuva**: tem a especificação, a infraestrutura compartilhada e os comandos da plataforma, e **aponta** para um repositório por microserviço.
 
-## O app
+## Demonstração do Lastro
+
+O tour abaixo mostra o livro de ofertas, o preenchimento da boleta pelo preço selecionado, a carteira e o histórico de ordens. [Abrir o tour em tamanho original](sdd/imagens/lastro-tour.gif).
 
 O cliente web (**Lastro**) roda em `http://localhost:5173`: mercado com livro de ofertas, profundidade e formulário de ordem; carteira com depósito e saque; ordens com filtros, detalhe e cancelamento. Todas as telas cabem na janela, do celular ao 4K, e cada termo tem uma ajuda (?) que explica o que é.
 
