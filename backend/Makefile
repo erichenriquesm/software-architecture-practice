@@ -76,7 +76,7 @@ down:
 	$(COMPOSE) down
 
 # The broker keeps no history: matching republishes its trades and books on matching.replay.* and
-# market-data applies them until the replayCompleted marker (sdd/03-mensageria.md §8).
+# market-data applies them until the replayCompleted marker (docs/sdd/03-mensageria.md §8).
 projections-rebuild:
 	$(MAKE) -C market-data projections-rebuild-prepare
 	$(MAKE) -C matching history-republish

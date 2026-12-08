@@ -6,7 +6,7 @@ Aceita e implementada.
 
 ## Contexto
 
-O Lastro usa um navegador como cliente e uma sessão em cookie. O frontend e o edge são executados separadamente no ambiente Docker. [Spec do frontend](../../sdd/09-frontend.md#2-stack) · [Sessão do usuário, Q4](../../sdd/10-decisoes.md#q4)
+O Lastro usa um navegador como cliente e uma sessão em cookie. O frontend e o edge são executados separadamente no ambiente Docker. [Spec do frontend](../sdd/09-frontend.md#2-stack) · [Sessão do usuário, Q4](../sdd/10-decisoes.md#q4)
 
 ## Problema
 
@@ -18,11 +18,11 @@ Simular um API Gateway dedicado ao backend e manter a aplicação e suas chamada
 
 ## Decisão
 
-Servir o frontend em porta própria. Em desenvolvimento, o Vite repassa as rotas de API ao edge. A imagem de produção usa seu nginx para o mesmo encaminhamento. O edge concentra o acesso à API. [Topologia do frontend](../../sdd/09-frontend.md#2-stack) · [Configuração do edge](../../backend/infra/edge/nginx.conf)
+Servir o frontend em porta própria. Em desenvolvimento, o Vite repassa as rotas de API ao edge. A imagem de produção usa seu nginx para o mesmo encaminhamento. O edge concentra o acesso à API. [Topologia do frontend](../sdd/09-frontend.md#2-stack) · [Configuração do edge](../../backend/infra/edge/nginx.conf)
 
 ## Justificativa
 
-O desenvolvedor confirmou que o objetivo da separação foi simular um API Gateway exclusivo do backend. `630155f` registra que o proxy preserva uma única origem e mantém o cookie `SameSite=Strict` em contexto de primeira parte. [Spec do frontend](../../sdd/09-frontend.md#2-stack)
+O desenvolvedor confirmou que o objetivo da separação foi simular um API Gateway exclusivo do backend. `630155f` registra que o proxy preserva uma única origem e mantém o cookie `SameSite=Strict` em contexto de primeira parte. [Spec do frontend](../sdd/09-frontend.md#2-stack)
 
 ## Consequências positivas
 

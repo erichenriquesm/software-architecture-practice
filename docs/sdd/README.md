@@ -53,7 +53,7 @@
 
 | Fase | Entrega |
 |---|---|
-| 0 | Fundação: **apagar o experimento da raiz** ([Q15](10-decisoes.md#q15)), raiz só com `backend/`, `frontend/` e `sdd/`; `backend/infra/` (RabbitMQ, Redis, edge, `trading-net`, contratos sem dono, `.env.example`); `scripts/check-schemas.ts` e `Makefile` da plataforma (`make up`, `make check`…) |
+| 0 | Fundação: **apagar o experimento da raiz** ([Q15](10-decisoes.md#q15)), raiz só com `backend/`, `frontend/` e `docs/`; `backend/infra/` (RabbitMQ, Redis, edge, `trading-net`, contratos sem dono, `.env.example`); `scripts/check-schemas.ts` e `Makefile` da plataforma (`make up`, `make check`…) |
 | 1 | `account`, escrito do zero, inclusive `src/infra/platform/`, `test/support/` e o teste de arquitetura |
 | 2 | `wallet` (copia do `account` o que precisar e adapta) |
 | 3 | `order` |

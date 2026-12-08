@@ -6,7 +6,7 @@ Aceita e implementada.
 
 ## Contexto
 
-O backend começou com workspaces npm e pacotes compartilhados (`56f75e6`). O commit `14aa439` removeu esses pacotes, e `9b1d4fe` extraiu os serviços para repositórios próprios. [Layout dos repositórios](../../sdd/04-ambiente-docker.md)
+O backend começou com workspaces npm e pacotes compartilhados (`56f75e6`). O commit `14aa439` removeu esses pacotes, e `9b1d4fe` extraiu os serviços para repositórios próprios. [Layout dos repositórios](../sdd/04-ambiente-docker.md)
 
 ## Problema
 
@@ -18,11 +18,11 @@ O histórico registra a passagem de um workspace com bibliotecas e contratos com
 
 ## Decisão
 
-Manter um repositório por serviço e usar o guarda-chuva para especificação, infraestrutura e execução integrada. Cada serviço mantém seu build e código técnico. Produtores versionam os contratos que publicam, consumidores mantêm cópias, e a verificação no guarda-chuva compara as versões. [Princípios de independência](../../sdd/01-principios.md#6-código-compartilhado-não-há) · [Verificação de schemas](../../backend/scripts/check-schemas.ts)
+Manter um repositório por serviço e usar o guarda-chuva para especificação, infraestrutura e execução integrada. Cada serviço mantém seu build e código técnico. Produtores versionam os contratos que publicam, consumidores mantêm cópias, e a verificação no guarda-chuva compara as versões. [Princípios de independência](../sdd/01-principios.md#6-código-compartilhado-não-há) · [Verificação de schemas](../../backend/scripts/check-schemas.ts)
 
 ## Justificativa
 
-O desenvolvedor confirmou que preferiu repositórios separados para simular o trabalho de um time com microsserviços. A especificação exige builds independentes de arquivos e pacotes locais de outros serviços. [Princípios de independência](../../sdd/01-principios.md#6-código-compartilhado-não-há)
+O desenvolvedor confirmou que preferiu repositórios separados para simular o trabalho de um time com microsserviços. A especificação exige builds independentes de arquivos e pacotes locais de outros serviços. [Princípios de independência](../sdd/01-principios.md#6-código-compartilhado-não-há)
 
 ## Consequências positivas
 
@@ -38,4 +38,4 @@ A autonomia de build vem com duplicação de código técnico e coordenação en
 
 ## Condições para reconsiderar a decisão
 
-A especificação aponta um registro de contratos como evolução possível. Como critério de revisão futura, propõe-se avaliar essa evolução se a atualização manual das cópias se tornar uma fonte recorrente de divergências. [Verificação e evolução dos contratos](../../sdd/01-principios.md#6-código-compartilhado-não-há)
+A especificação aponta um registro de contratos como evolução possível. Como critério de revisão futura, propõe-se avaliar essa evolução se a atualização manual das cópias se tornar uma fonte recorrente de divergências. [Verificação e evolução dos contratos](../sdd/01-principios.md#6-código-compartilhado-não-há)

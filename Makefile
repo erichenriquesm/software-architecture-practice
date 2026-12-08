@@ -69,8 +69,8 @@ deps:
 	@$(BACK) deps
 	@$(FRONT) deps
 
-# Only backend/, frontend/, sdd/ and the files of this root (sdd/04-ambiente-docker.md §0).
-ROOT_ENTRIES = .git .claude .planning .DS_Store .gitignore README.md Makefile repos.txt backend frontend sdd
+# Only backend/, frontend/, docs/ and the files of this root (docs/sdd/04-ambiente-docker.md §0).
+ROOT_ENTRIES = .git .claude .planning .DS_Store .gitignore README.md Makefile repos.txt backend frontend docs
 
 layout:
 	@extra=$$(ls -A | grep -vxF $(foreach entry,$(ROOT_ENTRIES),-e $(entry))); \

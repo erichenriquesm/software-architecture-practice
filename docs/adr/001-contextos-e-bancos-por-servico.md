@@ -6,7 +6,7 @@ Aceita e implementada.
 
 ## Contexto
 
-O Lastro reúne identidade, carteira, gestão de ordens, casamento de ofertas e consultas de mercado. Cada contexto tem responsabilidades e carga próprias. [Design estratégico](../../sdd/02-design-estrategico.md#2-bounded-contexts--microserviços)
+O Lastro reúne identidade, carteira, gestão de ordens, casamento de ofertas e consultas de mercado. Cada contexto tem responsabilidades e carga próprias. [Design estratégico](../sdd/02-design-estrategico.md#2-bounded-contexts--microserviços)
 
 ## Problema
 
@@ -14,7 +14,7 @@ Definir quais operações precisam dividir um modelo e uma transação e quais p
 
 ## Alternativas consideradas
 
-A especificação examina manter gestão de ordens e matching juntos, manter carteira e conta juntas e atender consultas de mercado no motor de matching. Também discute criar serviços próprios de catálogo e de notificação. A Q2 registra o banco único como ponto de partida da discussão sobre persistência. [Fronteiras dos contextos](../../sdd/02-design-estrategico.md#por-que-separar-assim-e-não-de-outro-jeito) · [Q2](../../sdd/10-decisoes.md#q2)
+A especificação examina manter gestão de ordens e matching juntos, manter carteira e conta juntas e atender consultas de mercado no motor de matching. Também discute criar serviços próprios de catálogo e de notificação. A Q2 registra o banco único como ponto de partida da discussão sobre persistência. [Fronteiras dos contextos](../sdd/02-design-estrategico.md#por-que-separar-assim-e-não-de-outro-jeito) · [Q2](../sdd/10-decisoes.md#q2)
 
 ## Decisão
 
@@ -22,7 +22,7 @@ Manter `account`, `wallet`, `order`, `matching` e `market-data` como serviços, 
 
 ## Justificativa
 
-`order` atende HTTP e pode escalar horizontalmente. `matching` processa cada mercado sequencialmente para preservar a prioridade preço-tempo. `wallet` concentra as escritas concorrentes de saldo, e `market-data` absorve as consultas de mercado. O catálogo estático atende ao escopo de um único mercado. [Design estratégico](../../sdd/02-design-estrategico.md#por-que-separar-assim-e-não-de-outro-jeito)
+`order` atende HTTP e pode escalar horizontalmente. `matching` processa cada mercado sequencialmente para preservar a prioridade preço-tempo. `wallet` concentra as escritas concorrentes de saldo, e `market-data` absorve as consultas de mercado. O catálogo estático atende ao escopo de um único mercado. [Design estratégico](../sdd/02-design-estrategico.md#por-que-separar-assim-e-não-de-outro-jeito)
 
 ## Consequências positivas
 

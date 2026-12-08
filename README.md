@@ -1,6 +1,6 @@
 # software-architecture-practice
 
-![Lastro: plataforma de trading de BTC com microsserviços](sdd/imagens/lastro-capa.png)
+![Lastro: plataforma de trading de BTC com microsserviços](docs/sdd/imagens/lastro-capa.png)
 
 O Lastro é uma plataforma experimental de negociação de ativos digitais, com BTC-USD como mercado de exemplo. O projeto parte de um desafio do curso de Arquitetura de Software do Rodrigo Branas e usa microsserviços para estudar limites de domínio, coordenação de transações e consistência eventual.
 
@@ -8,21 +8,21 @@ A plataforma permite cadastrar contas, depositar e sacar saldo de demonstração
 
 ## Demonstração do Lastro
 
-O tour abaixo mostra o livro de ofertas, o preenchimento da boleta pelo preço selecionado, a carteira e o histórico de ordens. [Abrir o tour em tamanho original](sdd/imagens/lastro-tour.gif).
+O tour abaixo mostra o livro de ofertas, o preenchimento da boleta pelo preço selecionado, a carteira e o histórico de ordens. [Abrir o tour em tamanho original](docs/sdd/imagens/lastro-tour.gif).
 
 O cliente web reúne livro de ofertas, profundidade, formulário de ordem, carteira e histórico de ordens. A interface inclui layouts para desktop e celular e ajuda contextual para termos de negociação.
 
-![Tour pelo app: livro de ofertas, clique no preço preenchendo o formulário de ordem, carteira e ordens](sdd/imagens/lastro-tour.gif)
+![Tour pelo app: livro de ofertas, clique no preço preenchendo o formulário de ordem, carteira e ordens](docs/sdd/imagens/lastro-tour.gif)
 
 | Mercado | Carteira |
 |---|---|
-| ![Mercado: último preço, livro de ofertas com acumulado, profundidade, negociações e formulário de ordem](sdd/imagens/mercado.png) | ![Carteira: patrimônio estimado, saldos disponível e em ordens, depósito e saque](sdd/imagens/carteira.png) |
+| ![Mercado: último preço, livro de ofertas com acumulado, profundidade, negociações e formulário de ordem](docs/sdd/imagens/mercado.png) | ![Carteira: patrimônio estimado, saldos disponível e em ordens, depósito e saque](docs/sdd/imagens/carteira.png) |
 | **Ordens** | **Detalhe da ordem** |
-| ![Ordens: filtros com contagem, execução por linha e cancelamento](sdd/imagens/ordens.png) | ![Detalhe: andamento, execução e resumo da ordem](sdd/imagens/detalhe.png) |
+| ![Ordens: filtros com contagem, execução por linha e cancelamento](docs/sdd/imagens/ordens.png) | ![Detalhe: andamento, execução e resumo da ordem](docs/sdd/imagens/detalhe.png) |
 
 | Entrar | Celular: mercado | Celular: ordem |
 |---|---|---|
-| ![Tela de entrada com livro de ofertas ao vivo](sdd/imagens/entrar.png) | ![Mercado no celular, com abas](sdd/imagens/celular-mercado.png) | ![Formulário de ordem no celular](sdd/imagens/celular-ordem.png) |
+| ![Tela de entrada com livro de ofertas ao vivo](docs/sdd/imagens/entrar.png) | ![Mercado no celular, com abas](docs/sdd/imagens/celular-mercado.png) | ![Formulário de ordem no celular](docs/sdd/imagens/celular-ordem.png) |
 
 As imagens são geradas com `make readme-media` no repositório do front.
 
@@ -37,7 +37,7 @@ As imagens são geradas com `make readme-media` no repositório do front.
 | `market-data` | Profundidade, negociações e estatísticas de 24 h | [software-architecture-practice-market-data](https://github.com/erichenriquesm/software-architecture-practice-market-data) |
 | `frontend` | Cliente web: Vue 3, Pinia, composables e o design system Lastro | [software-architecture-practice-frontend](https://github.com/erichenriquesm/software-architecture-practice-frontend) |
 
-O backend usa Node.js, TypeScript, Fastify e PostgreSQL com Kysely. Cada serviço tem seu próprio banco. O RabbitMQ transporta eventos entre os contextos, o Redis apoia o controle de taxa e o nginx concentra o acesso HTTP. O cliente usa Vue 3, Pinia e TanStack Vue Query. Há chamadas gRPC internas do `wallet` ao `account` para consultar a existência da conta. [Mapa de contextos](sdd/02-design-estrategico.md) · [Princípios de arquitetura](sdd/01-principios.md)
+O backend usa Node.js, TypeScript, Fastify e PostgreSQL com Kysely. Cada serviço tem seu próprio banco. O RabbitMQ transporta eventos entre os contextos, o Redis apoia o controle de taxa e o nginx concentra o acesso HTTP. O cliente usa Vue 3, Pinia e TanStack Vue Query. Há chamadas gRPC internas do `wallet` ao `account` para consultar a existência da conta. [Mapa de contextos](docs/sdd/02-design-estrategico.md) · [Princípios de arquitetura](docs/sdd/01-principios.md)
 
 [Registros de decisões arquiteturais](docs/adr/)
 
@@ -69,13 +69,13 @@ sequenceDiagram
     end
 ```
 
-O `wallet` valida o saldo antes de reservar fundos e registra movimentações no ledger. O `matching` aplica prioridade por preço e tempo, registra cada negociação e publica os eventos consumidos pelo `wallet` para liquidação e pelo `order` para registrar as execuções. Ordens pendentes anuladas por cancelamento ou expiração têm um fluxo de compensação para a reserva. [Sagas de ordem, liquidação e cancelamento](sdd/06-sagas.md)
+O `wallet` valida o saldo antes de reservar fundos e registra movimentações no ledger. O `matching` aplica prioridade por preço e tempo, registra cada negociação e publica os eventos consumidos pelo `wallet` para liquidação e pelo `order` para registrar as execuções. Ordens pendentes anuladas por cancelamento ou expiração têm um fluxo de compensação para a reserva. [Sagas de ordem, liquidação e cancelamento](docs/sdd/06-sagas.md)
 
 ### Trade-offs e limites
 
-- **Transações por serviço.** O outbox grava a mudança de estado e o evento na mesma transação local nos fluxos que publicam eventos. O inbox registra as mensagens processadas para evitar reaplicar uma entrega. Essa separação permite retomar etapas por mensagem, com estados intermediários visíveis enquanto a saga avança. [Outbox, inbox e retries](sdd/03-mensageria.md)
-- **Leituras por projeção.** O `account` consulta uma projeção de saldos mantida a partir de eventos do `wallet`. O `market-data` mantém projeções de negociações e snapshots do livro. Essas leituras podem ficar defasadas enquanto os eventos são processados. O rebuild de mercado parte de negociações e snapshots republicados pelo `matching`. [Reconstrução de projeções](sdd/03-mensageria.md#8-rebuild-de-projeções-republish-a-partir-do-produtor)
-- **Escopo de estudo.** O fluxo de negociação cobre ordens limitadas. Ordens a mercado ficam fora do escopo. O Compose fornece o ambiente local, e a especificação trata a implantação em nuvem como referência. [Decisões de produto](sdd/10-decisoes.md#q8) · [Ambiente Docker](sdd/04-ambiente-docker.md)
+- **Transações por serviço.** O outbox grava a mudança de estado e o evento na mesma transação local nos fluxos que publicam eventos. O inbox registra as mensagens processadas para evitar reaplicar uma entrega. Essa separação permite retomar etapas por mensagem, com estados intermediários visíveis enquanto a saga avança. [Outbox, inbox e retries](docs/sdd/03-mensageria.md)
+- **Leituras por projeção.** O `account` consulta uma projeção de saldos mantida a partir de eventos do `wallet`. O `market-data` mantém projeções de negociações e snapshots do livro. Essas leituras podem ficar defasadas enquanto os eventos são processados. O rebuild de mercado parte de negociações e snapshots republicados pelo `matching`. [Reconstrução de projeções](docs/sdd/03-mensageria.md#8-rebuild-de-projeções-republish-a-partir-do-produtor)
+- **Escopo de estudo.** O fluxo de negociação cobre ordens limitadas. Ordens a mercado ficam fora do escopo. O Compose fornece o ambiente local, e a especificação trata a implantação em nuvem como referência. [Decisões de produto](docs/sdd/10-decisoes.md#q8) · [Ambiente Docker](docs/sdd/04-ambiente-docker.md)
 
 ## Execução local
 
@@ -105,13 +105,13 @@ Após `make clone`, os comandos abaixo são executados na raiz. Todos usam Docke
 | `make e2e` | Sobe a plataforma e executa testes HTTP pelo edge e testes do cliente com Playwright. O E2E do backend cobre, entre outros casos, cruzamento de ordens e liquidação, rejeição por saldo insuficiente e liberação de reserva no cancelamento. |
 | `make check` | Compara as cópias dos contratos com os originais e verifica o layout da raiz. |
 
-[Estratégia de testes](sdd/05-estrategia-de-testes.md) · [Cenários E2E pelo edge](backend/e2e/test/platform.test.ts)
+[Estratégia de testes](docs/sdd/05-estrategia-de-testes.md) · [Cenários E2E pelo edge](backend/e2e/test/platform.test.ts)
 
 ## O que tem aqui
 
 | Pasta | Conteúdo |
 |---|---|
-| [`sdd/`](sdd/README.md) | A especificação: princípios, design estratégico, mensageria, ambiente, testes, sagas, rate limiting, autenticação e a spec de cada serviço |
+| [`docs/sdd/`](docs/sdd/README.md) | A especificação: princípios, design estratégico, mensageria, ambiente, testes, sagas, rate limiting, autenticação e a spec de cada serviço |
 | `backend/infra/` | RabbitMQ, Redis e o edge (nginx), mais os contratos sem dono (envelope e catálogo de mercados) |
 | `backend/scripts/` | `check-schemas.ts` |
 | `Makefile`, `repos.txt` | Os comandos de tudo (chamam os `Makefile` de `backend/` e `frontend/`) e a lista dos repositórios |

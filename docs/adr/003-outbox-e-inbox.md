@@ -6,7 +6,7 @@ Aceita e implementada.
 
 ## Contexto
 
-Os serviços persistem estado no Postgres e propagam eventos pelo RabbitMQ. Uma entrega pode se repetir, inclusive após uma falha entre publicar e marcar a mensagem como publicada. [Mensageria](../../sdd/03-mensageria.md#5-outbox-e-inbox)
+Os serviços persistem estado no Postgres e propagam eventos pelo RabbitMQ. Uma entrega pode se repetir, inclusive após uma falha entre publicar e marcar a mensagem como publicada. [Mensageria](../sdd/03-mensageria.md#5-outbox-e-inbox)
 
 ## Problema
 
@@ -18,11 +18,11 @@ A especificação registra a solução adotada. Não foi encontrada comparação
 
 ## Decisão
 
-Gravar o evento no outbox junto com a mudança de estado. O relay publica com confirmação do broker. Na recepção, registrar a chave na inbox na mesma transação do efeito. Quando uma mensagem gera várias transações, usar uma chave por efeito. [Outbox e inbox](../../sdd/03-mensageria.md#5-outbox-e-inbox)
+Gravar o evento no outbox junto com a mudança de estado. O relay publica com confirmação do broker. Na recepção, registrar a chave na inbox na mesma transação do efeito. Quando uma mensagem gera várias transações, usar uma chave por efeito. [Outbox e inbox](../sdd/03-mensageria.md#5-outbox-e-inbox)
 
 ## Justificativa
 
-A gravação conjunta mantém a intenção de publicação após o commit. A chave registrada junto com o efeito permite reconhecer uma reentrega mesmo quando parte do processamento já foi concluída. [Chaves por efeito](../../sdd/03-mensageria.md#inbox-consumidor)
+A gravação conjunta mantém a intenção de publicação após o commit. A chave registrada junto com o efeito permite reconhecer uma reentrega mesmo quando parte do processamento já foi concluída. [Chaves por efeito](../sdd/03-mensageria.md#inbox-consumidor)
 
 ## Consequências positivas
 
@@ -34,7 +34,7 @@ Há tabelas e processos de relay para operar. Consumidores precisam escolher cha
 
 ## Trade-offs
 
-A entrega pelo menos uma vez preserva a capacidade de recuperação e transfere a deduplicação para a aplicação. O retry dentro da fila de matching preserva a prioridade e pode manter um mercado bloqueado durante uma falha transitória. [Fila do matching](../../sdd/03-mensageria.md#6-ordem-garantida-a-fila-do-matching)
+A entrega pelo menos uma vez preserva a capacidade de recuperação e transfere a deduplicação para a aplicação. O retry dentro da fila de matching preserva a prioridade e pode manter um mercado bloqueado durante uma falha transitória. [Fila do matching](../sdd/03-mensageria.md#6-ordem-garantida-a-fila-do-matching)
 
 ## Condições para reconsiderar a decisão
 

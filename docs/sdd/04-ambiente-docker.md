@@ -6,7 +6,7 @@
 
 ## 0. Repositórios e layout da raiz
 
-**Um repositório por microserviço**, mais este, que é o **guarda-chuva**: guarda a `sdd/`, a infra compartilhada, os scripts e os `Makefile` da plataforma, e só **aponta** para os serviços. Cada serviço tem descrição e README próprios no repositório dele.
+**Um repositório por microserviço**, mais este, que é o **guarda-chuva**: guarda a [especificação](README.md) e os [registros de decisões arquiteturais](../adr/README.md), a infra compartilhada, os scripts e os `Makefile` da plataforma, e só **aponta** para os serviços. Cada serviço tem descrição e README próprios no repositório dele.
 
 | Serviço | Repositório |
 |---|---|
@@ -30,7 +30,7 @@ cd software-architecture-practice && make clone && make up
 /
   backend/     ← infra local, scripts, Makefile da plataforma e os clones dos serviços (este documento)
   frontend/    ← cliente web, repositório próprio clonado aqui ([frontend](09-frontend.md))
-  sdd/         ← specs
+  docs/        ← especificação em sdd/ e decisões arquiteturais em adr/
   README.md    ← o que é a plataforma, os repositórios e como subir
   Makefile     ← make clone / pull / up / down / ps / logs / test / e2e / check / deps: tudo de uma vez, chamando os Makefile de backend/ e frontend/ (§4)
   repos.txt    ← os repositórios dos serviços e do front (§0)
